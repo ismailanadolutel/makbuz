@@ -1,0 +1,1595 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tahsilat Makbuzu | Anadolu Tel</title>
+  <style>
+    :root{
+      --bg:#0b1220; --paper:#ffffff; --ink:#0f172a; --muted:#475569;
+      --line:#e2e8f0; --soft:#f8fafc; --danger:#ef4444; --ok:#16a34a;
+      --shadow: 0 20px 60px rgba(2,6,23,.25); --radius:18px;
+      --sans: Arial, Helvetica, "Segoe UI", Roboto, system-ui, -apple-system, sans-serif; /* ✅ net yazı tipi */
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      background: radial-gradient(1200px 700px at 20% 10%, rgba(37,99,235,.25), transparent 60%),
+                  radial-gradient(1000px 700px at 80% 30%, rgba(14,165,233,.22), transparent 55%),
+                  var(--bg);
+      color:#e5e7eb;
+      padding:24px;
+    }
+
+    /* TÜM YAZILAR BÜYÜK HARF */
+    body, input, select, textarea { text-transform: uppercase; }
+
+    .shell{
+      max-width: 1200px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 360px 1fr;
+      gap:18px;
+      align-items:start;
+    }
+
+    .panel{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+    }
+    .panel h3{
+      margin:0;
+      padding:14px 16px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      font-size:14px;
+      letter-spacing:.3px;
+      text-transform:uppercase;
+      color:#cbd5e1;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .panel .content{ padding:14px 16px; }
+
+    .btn{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.09);
+      color:#e5e7eb;
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:700;
+      transition:.15s;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      user-select:none;
+      width:100%;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.12); }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(37,99,235,.95), rgba(14,165,233,.95));
+      border-color: rgba(255,255,255,.20);
+    }
+    .btn.danger{ background: rgba(239,68,68,.16); border-color: rgba(239,68,68,.45); }
+    .btn.ok{ background: rgba(22,163,74,.14); border-color: rgba(22,163,74,.35); }
+    .btn.small{ padding:8px 10px; border-radius:10px; font-weight:800; font-size:12px; width:auto; }
+    .btn:disabled{ opacity:.55; cursor:not-allowed; transform:none !important; }
+
+    .row{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+    label{ font-size:12px; color:#cbd5e1; display:block; margin:8px 0 6px; }
+    input, select, textarea{
+      width:100%;
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(2,6,23,.35);
+      color:#e5e7eb;
+      outline:none;
+      font-family: var(--sans);
+      font-weight:600;
+    }
+    textarea{ min-height:80px; resize:vertical; }
+
+    /* Paper */
+    .paperWrap{ position:relative; }
+    .paper{
+      width: 210mm;
+      height: 297mm;            /* ✅ SABİT A4 (tek sayfa) */
+      margin:0 auto;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 0;
+      box-shadow: none;
+      overflow:hidden;
+      position:relative;
+      font-family: var(--sans);
+    }
+    .paperInner{ padding: 10mm 12mm 10mm 12mm; } /* ✅ üst boşluk azaltıldı */
+
+    /* Header */
+    .hdr{
+      display:grid;
+      grid-template-columns: 1.35fr 0.9fr 1.2fr;
+      gap:10px;
+      align-items:start;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+    .companyBox{
+      font-size:10.3px;
+      line-height:1.32;
+      color: var(--ink);
+      white-space:pre-line;
+      font-weight:700;
+    }
+
+    .centerLogo{
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      flex-direction:column;
+      gap:6px;
+    }
+    .centerLogo .logoSlot{
+      width: 100%;
+      height: 42px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:11px;
+      color:#64748b;
+      overflow:hidden;
+      background:#f8fafc;
+      font-weight:800;
+    }
+    .centerLogo img{ height: 42px; width:auto; display:block; }
+
+    .docBox{
+      text-align:right;
+      font-size:11px;
+      color: var(--ink);
+      line-height:1.45;
+    }
+    .docBox .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-family: var(--mono);
+      font-weight:900;
+      letter-spacing:.3px;
+      padding:6px 10px;
+      border-radius: 999px;
+      border:1px solid #cbd5e1;
+      background:#f8fafc;
+    }
+    .docBox .badge input{
+      width: 110px;
+      padding:4px 6px;
+      border-radius:10px;
+      border:1px solid #cbd5e1;
+      background:#fff;
+      color:#0f172a;
+      font-family: var(--mono);
+      font-weight:900;
+      text-align:right;
+      text-transform: uppercase;
+    }
+
+    .headline{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin: 8px 0 10px;
+    }
+    .headline h1{ font-size:18px; margin:0; letter-spacing:.3px; font-weight:900; }
+    .headline .meta{ font-size:11px; color: var(--muted); font-weight:800; }
+
+    .grid2{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+    .grid3{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; }
+
+    .field{
+      border:1px solid var(--line);
+      background: var(--soft);
+      border-radius: 12px;
+      padding:10px;
+    }
+    .field .lbl{
+      font-size:10px;
+      text-transform:uppercase;
+      letter-spacing:.35px;
+      color: #64748b;
+      margin-bottom:6px;
+      font-weight:900;
+    }
+    .field input, .field select, .field textarea{
+      background:#fff;
+      color: #0b1220;
+      border:1px solid #cbd5e1;
+      border-radius:10px;
+      padding:9px 10px;
+      font-size:12px;
+      text-transform: uppercase;
+      line-height: 1.25;
+      font-family: var(--sans);
+      font-weight:700;
+    }
+
+    #inpDesc{ min-height: 78px; resize:none; }
+
+    /* ✅ TUTAR KUTULARI: yazdırmada silik olmasın */
+    .hashBox{
+      border:2px solid #0b1220;
+      background:#fff;
+      border-radius:10px;
+      padding:10px 10px;
+      font-family: var(--sans);
+      font-weight:900;
+      letter-spacing:.1px;
+      font-size:13px;
+      color: #000;
+      line-height:1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hashBox.big{ font-size:13.5px; padding:11px 10px; }
+
+    .noPrint { display:block; }
+
+    .methodBox{
+      margin-top:8px;
+      border:1px solid var(--line);
+      border-radius: 14px;
+      overflow:hidden;
+    }
+    .methodHdr{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:9px 12px;
+      background:#f1f5f9;
+      border-bottom:1px solid var(--line);
+      font-weight:900;
+      font-size:12px;
+      letter-spacing:.2px;
+    }
+    .methodBody{ padding:10px 12px; background:#fff; }
+
+    table{ width:100%; border-collapse:collapse; font-size:12px; }
+    th, td{ border:1px solid var(--line); padding:7px; vertical-align:middle; }
+    th{
+      background:#f8fafc;
+      font-size:10.5px;
+      text-transform:uppercase;
+      letter-spacing:.3px;
+      color:#475569;
+      font-weight:900;
+    }
+    .tRight{text-align:right}
+
+    .totLine{
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+      align-items:center;
+      margin-top:8px;
+      font-size:12px;
+    }
+    .totLine .tot{
+      font-family: var(--mono);
+      font-weight:900;
+      padding:7px 10px;
+      border-radius: 12px;
+      border:1px solid var(--line);
+      background:#f8fafc;
+      min-width: 160px;
+      text-align:right;
+      color:#000;
+    }
+
+    .footerNote{
+      margin-top:8px;
+      font-size:10.3px;
+      color:#64748b;
+      line-height:1.35;
+      font-weight:800;
+    }
+
+    /* Draggable overlays (logo/kaşe) */
+    .overlayCanvas{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      z-index: 50;
+    }
+    .sticker{
+      position:absolute;
+      pointer-events:auto;
+      cursor:move;
+      border:1px dashed rgba(37,99,235,.55);
+      border-radius:12px;
+      padding:6px;
+      background: rgba(241,245,249,.65);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+    }
+    .sticker img{
+      display:block;
+      max-width:160px;
+      max-height:120px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .sticker .tag{
+      font-size:10px;
+      font-weight:900;
+      color:#1e293b;
+      margin-top:6px;
+      display:flex;
+      gap:6px;
+      align-items:center;
+      justify-content:space-between;
+      text-transform: uppercase;
+    }
+    .sticker .tag button{
+      border:none;
+      background:#fff;
+      border:1px solid #cbd5e1;
+      border-radius:10px;
+      padding:4px 8px;
+      cursor:pointer;
+      font-size:10px;
+      font-weight:900;
+    }
+    .sticker .tag input[type="range"]{ width:120px; }
+    .sticker .tag .mini{ display:flex; gap:6px; align-items:center; }
+
+    /* Archive modal */
+    .modal{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:200;
+    }
+    .modal .box{
+      width:min(920px, 100%);
+      max-height:min(85vh, 760px);
+      overflow:auto;
+      background:#0b1220;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.45);
+    }
+    .modal .box header{
+      padding:14px 16px;
+      border-bottom:1px solid rgba(255,255,255,.12);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+    }
+    .modal .box header h2{
+      margin:0;
+      font-size:14px;
+      text-transform:uppercase;
+      letter-spacing:.35px;
+      color:#cbd5e1;
+    }
+    .modal .box .body{ padding:14px 16px; }
+    .archRow{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+    .archList{
+      width:100%;
+      border-collapse:collapse;
+      font-size:12px;
+      color:#e5e7eb;
+    }
+    .archList th, .archList td{
+      border:1px solid rgba(255,255,255,.12);
+      padding:8px;
+      text-transform: uppercase;
+    }
+    .archList th{ background: rgba(255,255,255,.07); color:#cbd5e1; }
+    .pill{
+      font-family: var(--mono);
+      font-weight:900;
+      padding:3px 8px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+      display:inline-block;
+    }
+
+    /* Print */
+    @page { size: A4 portrait; margin: 0; }
+    @media print{
+      html, body { height: 297mm; }
+      body{ background:#fff; padding:0 !important; margin:0 !important; }
+
+      /* ✅ yazdırmada renkler solmasın */
+      *{ -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+      .shell{ display:block; }
+      .panel{ display:none !important; }
+      .paperWrap, .paper{ margin:0 !important; }
+
+      /* girişler yazdırmada yok */
+      .noPrint{ display:none !important; }
+
+      .overlayCanvas{ z-index: 9999 !important; }
+      .sticker{
+        border:none !important;
+        padding:0 !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+      }
+      .sticker .tag{ display:none !important; }
+
+      /* ✅ tutar kutuları koyu */
+      .hashBox{
+        color:#000 !important;
+        border-color:#000 !important;
+        font-weight:900 !important;
+      }
+      .docBox .badge input{
+        border:none !important;
+        background: transparent !important;
+        padding:0 !important;
+        width:auto !important;
+      }
+    }
+
+    @media (max-width: 980px){
+      .shell{ grid-template-columns: 1fr; }
+      .paper{ width: 100%; height:auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shell">
+    <section class="panel">
+      <h3>
+        Kontrol Paneli
+        <span style="font-family:var(--mono);font-size:12px;color:#94a3b8" id="stat"></span>
+      </h3>
+      <div class="content">
+        <div class="row">
+          <button type="button" class="btn primary" id="btnSavePrint">KAYDET + YAZDIR</button>
+          <button type="button" class="btn ok" id="btnSaveOnly">SADECE KAYDET</button>
+        </div>
+
+        <div style="height:10px"></div>
+
+        <div class="row">
+          <button type="button" class="btn" id="btnArchive">ARŞİV</button>
+          <button type="button" class="btn danger" id="btnReset">SIFIRLA</button>
+        </div>
+
+        <div style="height:10px"></div>
+
+        <div class="row">
+          <button type="button" class="btn" id="btnPng">PNG OLARAK KAYDET</button>
+          <button type="button" class="btn" id="btnHelpPng">PNG İPUCU</button>
+        </div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,.12);margin:14px 0">
+
+        <h3 style="border:none;padding:0 0 8px;margin:0;color:#cbd5e1">Logo / Kaşe</h3>
+
+        <label>Üst Orta Logo (Header)</label>
+        <input type="file" id="fileHeaderLogo" accept="image/*" />
+
+        <label>Sayfaya Sürüklenebilir Logo</label>
+        <input type="file" id="fileStickerLogo" accept="image/*" />
+
+        <label>Sayfaya Sürüklenebilir Kaşe</label>
+        <input type="file" id="fileStickerStamp" accept="image/*" />
+
+        <div class="row" style="margin-top:10px">
+          <button type="button" class="btn small" id="btnClearStickers">LOGO/KAŞE KALDIR</button>
+          <button type="button" class="btn small" id="btnSaveStickerPos">KONUM KAYDET</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="paperWrap">
+      <div class="paper" id="paper">
+        <div class="overlayCanvas" id="overlayCanvas"></div>
+
+        <div class="paperInner">
+          <div class="hdr">
+            <div class="companyBox" id="companyBox"></div>
+
+            <div class="centerLogo">
+              <div class="logoSlot" id="headerLogoSlot">LOGO</div>
+              <div style="font-size:10px;color:#64748b;font-weight:800">
+              </div>
+            </div>
+
+            <div class="docBox">
+              <div>
+                <span class="badge">
+                  EVRAK NO:
+                  <input id="docNoInput" inputmode="numeric" />
+                </span>
+              </div>
+              <div style="margin-top:6px">
+                <b>TARİH/SAAT:</b> <span id="docDT">—</span>
+              </div>
+              <div><b>MAKBUZ TİPİ:</b> TAHSİLAT</div>
+            </div>
+          </div>
+
+          <div class="headline">
+            <h1>TAHSİLAT MAKBUZU</h1>
+            <div class="meta" id="metaNote">BU MAKBUZ SİSTEM ARŞİVİNDE SAKLANIR.</div>
+          </div>
+
+          <div class="grid2">
+            <div class="field">
+              <div class="lbl">MÜŞTERİ / ÜNVAN</div>
+              <input id="inpCustomer" placeholder="MÜŞTERİ ÜNVANI / AD-SOYAD" />
+            </div>
+            <div class="field">
+              <div class="lbl">VERGİ NO / TCKN</div>
+              <input id="inpCustomerTax" placeholder="VERGİ NO / TCKN" />
+            </div>
+
+            <div class="field">
+              <div class="lbl">ADRES</div>
+              <input id="inpCustomerAddr" placeholder="MÜŞTERİ ADRESİ" />
+            </div>
+            <div class="field">
+              <div class="lbl">TELEFON / E-POSTA</div>
+              <input id="inpCustomerContact" placeholder="TELEFON / E-POSTA" />
+            </div>
+
+            <div class="field">
+              <div class="lbl">AÇIKLAMA</div>
+              <textarea id="inpDesc" placeholder="TAHSİLAT AÇIKLAMASI / SİPARİŞ / FATURA NO VB."></textarea>
+            </div>
+
+            <div class="field">
+              <div class="lbl">TAHSİLAT YÖNTEMİ</div>
+              <select id="selMethod">
+                <option value="HAVALE">HAVALE / EFT</option>
+                <option value="CEK">ÇEK</option>
+                <option value="KREDI_KARTI">KREDİ KARTI</option>
+                <option value="NAKIT">NAKİT</option>
+                <option value="KARMA">KARMA (HAVALE + KREDİ KARTI)</option>
+              </select>
+
+              <div style="height:10px"></div>
+
+              <div class="lbl noPrint">TOPLAM TUTAR (₺) (GİRİŞ)</div>
+              <input id="inpGrandTotalInput" class="noPrint" placeholder="0,00" inputmode="decimal" />
+
+              <div style="height:8px"></div>
+
+              <div class="noPrint" style="display:flex;align-items:center;gap:10px">
+                <label style="margin:0;display:flex;align-items:center;gap:8px;color:#64748b;font-weight:900">
+                  <input type="checkbox" id="chkAutoWords" checked style="width:auto" />
+                  YAZIYLA OTOMATİK
+                </label>
+              </div>
+
+              <div style="height:8px"></div>
+
+              <div class="lbl noPrint">TUTAR (YAZIYLA) (GİRİŞ)</div>
+              <input id="inpTotalWordsInput" class="noPrint" placeholder="ÖRN: ON BİN TL SIFIR KR" />
+
+              <div style="height:12px"></div>
+
+              <div class="lbl">TOPLAM (SAYI) # İLE</div>
+              <div id="boxGrandTagged" class="hashBox big">#0,00#</div>
+
+              <div style="height:8px"></div>
+
+              <div class="lbl">TUTAR (YAZIYLA) # İLE</div>
+              <div id="boxWordsTagged" class="hashBox">#—#</div>
+
+              <input id="inpGrandTotal" style="display:none" />
+              <input id="inpTotalWords" style="display:none" />
+            </div>
+          </div>
+
+          <div class="methodBox">
+            <div class="methodHdr">
+              <div>YÖNTEM DETAYLARI</div>
+              <div style="font-size:11px;color:#64748b" id="methodTag">HAVALE / EFT</div>
+            </div>
+
+            <div class="methodBody">
+              <!-- KARMA TUTARLAR -->
+              <div id="boxKarmaTotals" style="display:none; margin-bottom:10px;">
+                <div class="grid3">
+                  <div class="field">
+                    <div class="lbl">HAVALE TUTARI (₺)</div>
+                    <input id="karmaHavaleAmount" placeholder="0,00" inputmode="decimal" />
+                  </div>
+                  <div class="field">
+                    <div class="lbl">KREDİ KARTI TUTARI (₺)</div>
+                    <input id="karmaKkAmount" placeholder="0,00" inputmode="decimal" />
+                  </div>
+                  <div class="field">
+                    <div class="lbl">TOPLAM (OTOMATİK)</div>
+                    <div id="karmaSumPreview" class="hashBox">#0,00#</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Havale -->
+              <div id="boxHavale">
+                <div class="grid2">
+                  <div class="field"><div class="lbl">GÖNDEREN BANKA</div><input id="havaleBank" /></div>
+                  <div class="field"><div class="lbl">İŞLEM REFERANSI</div><input id="havaleRef" /></div>
+                  <div class="field"><div class="lbl">GÖNDEREN ADI</div><input id="havaleSender" /></div>
+                  <div class="field"><div class="lbl">İŞLEM TARİHİ</div><input id="havaleDate" placeholder="GG.AA.YYYY" /></div>
+                </div>
+              </div>
+
+              <!-- Çek -->
+              <div id="boxCek" style="display:none">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:18%">BANKA ADI</th>
+                      <th style="width:14%">ÇEK NO</th>
+                      <th style="width:16%">VADE TARİHİ</th>
+                      <th style="width:18%">ŞUBE</th>
+                      <th style="width:18%">HESAP NO</th>
+                      <th style="width:16%" class="tRight">TUTAR (₺)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cekBody"></tbody>
+                </table>
+                <div class="totLine">
+                  <div style="color:#64748b;font-size:11px;font-weight:900">ÇEK TOPLAMI</div>
+                  <div class="tot" id="cekTotal">0,00</div>
+                </div>
+              </div>
+
+              <!-- Kredi Kartı (SLİP/TAKSİT/NOT/İŞLEM TARİH-SAAT KALDIRILDI) -->
+              <div id="boxKk" style="display:none">
+                <div class="grid2">
+                  <div class="field"><div class="lbl">BANKA / POS</div><input id="kkBankPos" /></div>
+                  <div class="field"><div class="lbl">KART TİPİ</div>
+                    <select id="kkType"><option>VISA</option><option>MASTERCARD</option><option>AMEX</option><option>DİĞER</option></select>
+                  </div>
+                  <div class="field"><div class="lbl">PROVİZYON / ONAY KODU</div><input id="kkAuth" /></div>
+                  <div class="field"><div class="lbl">KART SAHİBİ</div><input id="kkHolder" /></div>
+                </div>
+              </div>
+
+              <!-- Nakit -->
+              <div id="boxNakit" style="display:none">
+                <div class="grid2">
+                  <div class="field"><div class="lbl">TESLİM EDEN</div><input id="nakitFrom" /></div>
+                  <div class="field"><div class="lbl">TESLİM ALAN</div><input id="nakitTo" /></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="footerNote">
+            BU BELGE ELEKTRONİK ORTAMDA DÜZENLENMİŞTİR. TALEP HALİNDE İMZALI/KAŞELİ ÇIKTI ALINABİLİR.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="box">
+      <header>
+        <h2>ARŞİV</h2>
+        <button type="button" class="btn small" id="btnCloseModal">KAPAT</button>
+      </header>
+      <div class="body">
+        <div class="archRow">
+          <input id="archSearch" placeholder="ARA: EVRAK NO / MÜŞTERİ / YÖNTEM / AÇIKLAMA" />
+          <button type="button" class="btn small" id="btnExport">DIŞA AKTAR (JSON)</button>
+          <input type="file" id="importFile" accept="application/json" style="display:none" />
+          <button type="button" class="btn small" id="btnImport">İÇE AKTAR</button>
+          <button type="button" class="btn small danger" id="btnClearArchive">ARŞİVİ TEMİZLE</button>
+        </div>
+
+        <table class="archList">
+          <thead>
+            <tr>
+              <th>EVRAK NO</th><th>TARİH/SAAT</th><th>YÖNTEM</th><th>MÜŞTERİ</th><th class="tRight">TOPLAM (₺)</th><th>İŞLEM</th>
+            </tr>
+          </thead>
+          <tbody id="archBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+<script>
+/** ✅ ŞİRKET BİLGİLERİ (CARİ BİLGİLER BAŞLIĞI SİLİNDİ) */
+const COMPANY = {
+  title: "",
+  block:
+`ANADOLU TEL DOKUMA SAN VE DIŞ.LTD.ŞTİ
+İKİTELLİ OSB MAH. TORMAK P BLOK SK. TORMAK SANAYİ SİT. P BLOK APT. NO:30/30 BAŞAKŞEHİR/İSTANBUL/TURKIYE
+TELEFON: +90 212 485 95 25 -- +90 212 297 42 10- 12
+FAX: +90 212 485 95 26
+V.K.N: 068 081 0265
+MAİL : INFO@ANADOLUTEL.COM.TR- MUHASEBE@ANADOLUTEL.COM.TR`
+};
+
+const LS_KEYS = {
+  nextDocNo: "anadolutel_receipt_next_doc_no",
+  archive: "anadolutel_receipt_archive",
+  headerLogo: "anadolutel_receipt_header_logo",
+  stickers: "anadolutel_receipt_stickers",
+};
+
+const fmtTR = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function nowTR(){
+  const d = new Date();
+  const pad = (n)=> String(n).padStart(2,"0");
+  return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function parseMoney(v){
+  if(v === null || v === undefined) return 0;
+  let s = String(v).trim().toUpperCase();
+  s = s.replace(/[^0-9,.\-]/g, "");
+  if(!s) return 0;
+  s = s.replace(/\./g,"").replace(",",".");
+  const n = Number(s);
+  return Number.isFinite(n) ? n : 0;
+}
+function moneyTR(n){ return fmtTR.format(n || 0); }
+function tagHash(s){
+  const t = String(s ?? "").trim();
+  return `#${t}#`;
+}
+
+function getNextDocNo(){
+  const raw = localStorage.getItem(LS_KEYS.nextDocNo);
+  const n = raw ? Number(raw) : 1004;
+  return Number.isFinite(n) ? n : 1004;
+}
+function setNextDocNo(n){ localStorage.setItem(LS_KEYS.nextDocNo, String(n)); }
+
+function getArchive(){
+  try{ return JSON.parse(localStorage.getItem(LS_KEYS.archive) || "[]"); }
+  catch{ return []; }
+}
+function setArchive(arr){ localStorage.setItem(LS_KEYS.archive, JSON.stringify(arr)); }
+
+function setStat(){
+  const el = document.getElementById("stat");
+  if(!el) return;
+  el.textContent = `KAYIT: ${getArchive().length}`;
+}
+
+/** ✅ CARİ BİLGİLER BAŞLIĞI YOKSA YAZMA */
+function fillCompanyBox(){
+  const el = document.getElementById("companyBox");
+  const titleHtml = COMPANY.title ? `<div class="title">${escapeHtml(COMPANY.title)}</div>` : "";
+  el.innerHTML = `${titleHtml}<div>${escapeHtml(COMPANY.block)}</div>`;
+}
+function escapeHtml(s){
+  return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;").replaceAll("'","&#039;");
+}
+
+/** TUTAR YAZIYLA */
+function numberToTurkishWords(amount){
+  const ones = ["", "BİR", "İKİ", "ÜÇ", "DÖRT", "BEŞ", "ALTI", "YEDİ", "SEKİZ", "DOKUZ"];
+  const tens = ["", "ON", "YİRMİ", "OTUZ", "KIRK", "ELLİ", "ALTMIŞ", "YETMİŞ", "SEKSEN", "DOKSAN"];
+  const groups = ["", "BİN", "MİLYON", "MİLYAR", "TRİLYON"];
+
+  function threeDigitsToWords(n){
+    let s = "";
+    const h = Math.floor(n/100);
+    const t = Math.floor((n%100)/10);
+    const o = n%10;
+    if(h>0){ s += (h===1 ? "YÜZ" : (ones[h] + " YÜZ")); }
+    if(t>0){ s += (s? " ":"") + tens[t]; }
+    if(o>0){ s += (s? " ":"") + ones[o]; }
+    return s.trim();
+  }
+  if(!Number.isFinite(amount)) return "";
+  if(amount < 0) amount = Math.abs(amount);
+
+  const tl = Math.floor(amount + 1e-9);
+  const kurus = Math.round((amount - tl) * 100);
+
+  function intToWords(num){
+    if(num === 0) return "SIFIR";
+    let parts = [];
+    let g = 0;
+    while(num > 0 && g < groups.length){
+      const chunk = num % 1000;
+      if(chunk !== 0){
+        let chunkWords = threeDigitsToWords(chunk);
+        let groupName = groups[g];
+        if(g === 1 && chunk === 1) chunkWords = ""; // BİN
+        parts.unshift([chunkWords, groupName].filter(Boolean).join(" ").trim());
+      }
+      num = Math.floor(num / 1000);
+      g++;
+    }
+    return parts.join(" ").trim();
+  }
+
+  const tlWords = intToWords(tl) + " TL";
+  const kurusWords = kurus > 0 ? (intToWords(kurus) + " KR") : "SIFIR KR";
+  return `${tlWords} ${kurusWords}`;
+}
+
+/** toplam kutuları güncellenir (#) + yazıyla otomatik/manüel */
+function syncTotalsUI(){
+  const total = parseMoney(document.getElementById("inpGrandTotal").value);
+  const totalStr = moneyTR(total);
+
+  const auto = document.getElementById("chkAutoWords")?.checked;
+  const wordsInput = document.getElementById("inpTotalWordsInput");
+  let words = (document.getElementById("inpTotalWords").value || "").trim();
+
+  if(auto){
+    words = numberToTurkishWords(total);
+    if(wordsInput) wordsInput.value = words;
+    document.getElementById("inpTotalWords").value = words;
+  } else {
+    words = (wordsInput?.value || words || "").trim();
+    document.getElementById("inpTotalWords").value = words;
+  }
+
+  document.getElementById("boxGrandTagged").textContent = tagHash(totalStr);
+  document.getElementById("boxWordsTagged").textContent = tagHash(words || "—");
+}
+
+/** ÇEK TABLOSU */
+function buildCekRows(){
+  const body = document.getElementById("cekBody");
+  body.innerHTML = "";
+  for(let i=0;i<4;i++){
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><input data-cek="bankaAdi" placeholder="BANKA ADI" style="width:100%"></td>
+      <td><input data-cek="cekNo" placeholder="ÇEK NO" style="width:100%"></td>
+      <td><input data-cek="vade" placeholder="GG.AA.YYYY" style="width:100%"></td>
+      <td><input data-cek="sube" placeholder="ŞUBE" style="width:100%"></td>
+      <td><input data-cek="hesapNo" placeholder="HESAP NO" style="width:100%"></td>
+      <td><input data-cek="tutar" placeholder="0,00" inputmode="decimal" style="width:100%; text-align:right"></td>
+    `;
+    body.appendChild(tr);
+  }
+  body.querySelectorAll('input[data-cek="tutar"]').forEach(inp=>{
+    inp.addEventListener("input", recalcCekTotal);
+    inp.addEventListener("blur", ()=>{
+      const n = parseMoney(inp.value);
+      inp.value = n ? moneyTR(n) : "";
+      recalcCekTotal();
+    });
+  });
+}
+function recalcCekTotal(){
+  const totals = [...document.querySelectorAll('input[data-cek="tutar"]')]
+    .map(i=>parseMoney(i.value))
+    .reduce((a,b)=>a+b,0);
+  document.getElementById("cekTotal").textContent = moneyTR(totals);
+
+  const m = document.getElementById("selMethod").value;
+  if(m === "CEK"){
+    const val = moneyTR(totals);
+    document.getElementById("inpGrandTotal").value = val;
+    const totalInp2 = document.getElementById("inpGrandTotalInput");
+    if(totalInp2) totalInp2.value = val;
+    syncTotalsUI();
+  }
+}
+
+/** KARMA */
+function recalcKarmaTotal(){
+  const hav = parseMoney(document.getElementById("karmaHavaleAmount").value);
+  const kk  = parseMoney(document.getElementById("karmaKkAmount").value);
+  const sum = hav + kk;
+
+  document.getElementById("karmaSumPreview").textContent = tagHash(moneyTR(sum));
+
+  const val = moneyTR(sum);
+  document.getElementById("inpGrandTotal").value = val;
+  const totalInp2 = document.getElementById("inpGrandTotalInput");
+  if(totalInp2) totalInp2.value = val;
+
+  syncTotalsUI();
+}
+
+function applyMethodUI(){
+  const m = document.getElementById("selMethod").value;
+  document.getElementById("methodTag").textContent =
+    m === "HAVALE" ? "HAVALE / EFT" :
+    m === "CEK" ? "ÇEK" :
+    m === "KREDI_KARTI" ? "KREDİ KARTI" :
+    m === "NAKIT" ? "NAKİT" :
+    "KARMA (HAVALE + KREDİ KARTI)";
+
+  const isKarma = (m === "KARMA");
+  document.getElementById("boxKarmaTotals").style.display = isKarma ? "" : "none";
+  document.getElementById("boxHavale").style.display = (m==="HAVALE" || isKarma) ? "" : "none";
+  document.getElementById("boxKk").style.display = (m==="KREDI_KARTI" || isKarma) ? "" : "none";
+  document.getElementById("boxCek").style.display = (m==="CEK") ? "" : "none";
+  document.getElementById("boxNakit").style.display = (m==="NAKIT") ? "" : "none";
+
+  if(m==="CEK") recalcCekTotal();
+  if(isKarma) recalcKarmaTotal();
+}
+
+/** EVRAK NO + TARİH SAAT */
+setInterval(()=>{ const el=document.getElementById("docDT"); if(el) el.textContent = nowTR(); }, 1000 * 10);
+
+/** HEADER LOGO */
+function loadHeaderLogo(){
+  const saved = localStorage.getItem(LS_KEYS.headerLogo);
+  const slot = document.getElementById("headerLogoSlot");
+  slot.innerHTML = "";
+  if(saved){
+    const img = new Image();
+    img.src = saved;
+    img.onload = ()=> slot.appendChild(img);
+    img.onerror = ()=> slot.textContent = "LOGO";
+  } else slot.textContent = "LOGO";
+}
+function fileToDataURL(file){
+  return new Promise((res, rej)=>{
+    const r = new FileReader();
+    r.onload = ()=> res(r.result);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+document.getElementById("fileHeaderLogo").addEventListener("change", async (e)=>{
+  const f = e.target.files?.[0];
+  if(!f) return;
+  const dataUrl = await fileToDataURL(f);
+  localStorage.setItem(LS_KEYS.headerLogo, dataUrl);
+  loadHeaderLogo();
+});
+
+/** STICKERS */
+function getStickers(){ try{ return JSON.parse(localStorage.getItem(LS_KEYS.stickers) || "[]"); } catch{ return []; } }
+function setStickers(arr){ localStorage.setItem(LS_KEYS.stickers, JSON.stringify(arr)); }
+
+function renderStickers(){
+  const overlay = document.getElementById("overlayCanvas");
+  overlay.innerHTML = "";
+  const list = getStickers();
+
+  list.forEach((s, idx)=>{
+    const div = document.createElement("div");
+    div.className = "sticker";
+    div.style.left = (s.x || 40) + "px";
+    div.style.top  = (s.y || 120) + "px";
+
+    const img = new Image();
+    img.src = s.dataUrl;
+    img.style.transform = `scale(${s.scale || 1})`;
+    img.draggable = false;
+
+    const tag = document.createElement("div");
+    tag.className = "tag";
+    tag.innerHTML = `
+      <span>${escapeHtml(s.kind || "GÖRSEL")}</span>
+      <span class="mini">
+        <input type="range" min="0.4" max="2.2" step="0.05" value="${s.scale || 1}">
+        <button type="button" title="SİL">SİL</button>
+      </span>
+    `;
+
+    div.appendChild(img);
+    div.appendChild(tag);
+    overlay.appendChild(div);
+
+    makeDraggable(div, idx);
+
+    const range = tag.querySelector('input[type="range"]');
+    range.addEventListener("input", ()=>{
+      const val = Number(range.value);
+      img.style.transform = `scale(${val})`;
+      const all = getStickers();
+      all[idx].scale = val;
+      setStickers(all);
+    });
+
+    tag.querySelector("button").addEventListener("click", (ev)=>{
+      ev.stopPropagation();
+      const all = getStickers();
+      all.splice(idx,1);
+      setStickers(all);
+      renderStickers();
+    });
+  });
+}
+function makeDraggable(el, idx){
+  let startX=0, startY=0, originX=0, originY=0, dragging=false;
+
+  el.addEventListener("mousedown", (e)=>{
+    dragging = true;
+    startX = e.clientX; startY = e.clientY;
+    originX = parseFloat(el.style.left || "0");
+    originY = parseFloat(el.style.top || "0");
+    e.preventDefault();
+  });
+
+  window.addEventListener("mousemove", (e)=>{
+    if(!dragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    el.style.left = (originX + dx) + "px";
+    el.style.top  = (originY + dy) + "px";
+  });
+
+  window.addEventListener("mouseup", ()=>{
+    if(!dragging) return;
+    dragging=false;
+    const all = getStickers();
+    if(!all[idx]) return;
+    all[idx].x = parseFloat(el.style.left || "0");
+    all[idx].y = parseFloat(el.style.top || "0");
+    setStickers(all);
+  });
+}
+async function addStickerFromFile(file, kind){
+  const dataUrl = await fileToDataURL(file);
+  const all = getStickers();
+  all.push({ kind, dataUrl, x: 60, y: 160, scale: 1 });
+  setStickers(all);
+  renderStickers();
+}
+document.getElementById("fileStickerLogo").addEventListener("change", (e)=>{
+  const f = e.target.files?.[0];
+  if(!f) return;
+  addStickerFromFile(f, "LOGO");
+  e.target.value = "";
+});
+document.getElementById("fileStickerStamp").addEventListener("change", (e)=>{
+  const f = e.target.files?.[0];
+  if(!f) return;
+  addStickerFromFile(f, "KAŞE");
+  e.target.value = "";
+});
+document.getElementById("btnClearStickers").addEventListener("click", ()=>{
+  if(!confirm("LOGO/KAŞE KALDIRILACAK. EMİN MİSİN?")) return;
+  setStickers([]);
+  renderStickers();
+});
+document.getElementById("btnSaveStickerPos").addEventListener("click", ()=> alert("KONUMLAR KAYDEDİLDİ."));
+
+/** ✅ BUTON KİLİTLEME (KAYDEDİLİYOR...) */
+function setButtonsBusy(busy, mode){
+  const btnSavePrint = document.getElementById("btnSavePrint");
+  const btnSaveOnly  = document.getElementById("btnSaveOnly");
+  const btnArchive   = document.getElementById("btnArchive");
+  const btnReset     = document.getElementById("btnReset");
+  const btnPng       = document.getElementById("btnPng");
+
+  const normalPrintText = "KAYDET + YAZDIR";
+  const normalSaveText  = "SADECE KAYDET";
+
+  if(busy){
+    btnSavePrint.disabled = true;
+    btnSaveOnly.disabled  = true;
+    if(btnArchive) btnArchive.disabled = true;
+    if(btnReset)   btnReset.disabled   = true;
+    if(btnPng)     btnPng.disabled     = true;
+
+    btnSavePrint.textContent = (mode === "print") ? "KAYDEDİLİYOR / YAZDIRILIYOR..." : "KAYDEDİLİYOR...";
+    btnSaveOnly.textContent  = "KİLİTLİ";
+  } else {
+    btnSavePrint.disabled = false;
+    btnSaveOnly.disabled  = false;
+    if(btnArchive) btnArchive.disabled = false;
+    if(btnReset)   btnReset.disabled   = false;
+    if(btnPng)     btnPng.disabled     = false;
+
+    btnSavePrint.textContent = normalPrintText;
+    btnSaveOnly.textContent  = normalSaveText;
+  }
+}
+
+/** ✅ EVRAK NO 2 KEZ ATMASIN: PRINT BİTİNCE ARTIR */
+let IS_SAVING = false;
+
+function getCurrentDocNo(){
+  const raw = String(document.getElementById("docNoInput").value || "").trim();
+  const n = Number(raw);
+  return (Number.isFinite(n) && n > 0) ? n : getNextDocNo();
+}
+function advanceDocNo(fromDocNo){
+  const next = Number(fromDocNo) + 1;
+  setNextDocNo(next);
+  document.getElementById("docNoInput").value = String(next);
+  document.getElementById("docDT").textContent = nowTR();
+  setStat();
+}
+
+/** ARŞİV UI */
+const modal = document.getElementById("modal");
+document.getElementById("btnArchive").addEventListener("click", ()=>{ modal.style.display="flex"; renderArchive(); });
+document.getElementById("btnCloseModal").addEventListener("click", ()=> modal.style.display="none");
+modal.addEventListener("click", (e)=>{ if(e.target === modal) modal.style.display="none"; });
+document.getElementById("archSearch").addEventListener("input", renderArchive);
+
+function methodLabel(m){
+  if(m==="HAVALE") return "HAVALE / EFT";
+  if(m==="CEK") return "ÇEK";
+  if(m==="KREDI_KARTI") return "KREDİ KARTI";
+  if(m==="NAKIT") return "NAKİT";
+  if(m==="KARMA") return "KARMA (HAVALE + KREDİ KARTI)";
+  return m || "";
+}
+
+/** ✅ TEK TEK SİLME: SATIRDA SİL BUTONU */
+function renderArchive(){
+  const q = (document.getElementById("archSearch").value || "").toUpperCase().trim();
+  const body = document.getElementById("archBody");
+  body.innerHTML = "";
+  const list = getArchive();
+
+  const filtered = list.filter(item=>{
+    const d = item.data || {};
+    const hay = [d.docNo, d.dateTime, d.method, d.customer?.name, d.desc, moneyTR(d.grandTotal)].join(" ").toUpperCase();
+    return !q || hay.includes(q);
+  });
+
+  filtered.forEach(item=>{
+    const d = item.data;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><span class="pill">${escapeHtml(d.docNo)}</span></td>
+      <td>${escapeHtml(d.dateTime || item.savedAt || "")}</td>
+      <td>${escapeHtml(methodLabel(d.method))}</td>
+      <td>${escapeHtml(d.customer?.name || "")}</td>
+      <td class="tRight">${escapeHtml(moneyTR(d.grandTotal || 0))}</td>
+      <td style="white-space:nowrap; display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn small" data-act="load">YÜKLE</button>
+        <button type="button" class="btn small" data-act="print">YAZDIR</button>
+        <button type="button" class="btn small danger" data-act="delete">SİL</button>
+      </td>
+    `;
+
+    tr.querySelector('[data-act="load"]').addEventListener("click", ()=>{
+      modal.style.display="none";
+      applyData(d);
+      setNextDocNo((Number(d.docNo)||1004)+1);
+      setStat();
+    });
+
+    tr.querySelector('[data-act="print"]').addEventListener("click", ()=>{
+      modal.style.display="none";
+      applyData(d);
+      setTimeout(()=> window.print(), 50);
+    });
+
+    tr.querySelector('[data-act="delete"]').addEventListener("click", ()=>{
+      const dno = d?.docNo ?? "";
+      if(!confirm(`EVRAK NO ${dno} SİLİNECEK. EMİN MİSİN?`)) return;
+
+      const all = getArchive();
+      const idx = all.findIndex(x => x.id === item.id);
+      if(idx >= 0){
+        all.splice(idx, 1);
+        setArchive(all);
+        setStat();
+        renderArchive();
+      }
+    });
+
+    body.appendChild(tr);
+  });
+}
+
+document.getElementById("btnClearArchive").addEventListener("click", ()=>{
+  if(!confirm("ARŞİVİN TAMAMI SİLİNECEK. EMİN MİSİN?")) return;
+  setArchive([]);
+  setStat();
+  renderArchive();
+});
+
+document.getElementById("btnExport").addEventListener("click", ()=>{
+  const payload = {
+    exportedAt: nowTR(),
+    nextDocNo: getNextDocNo(),
+    archive: getArchive(),
+    headerLogo: localStorage.getItem(LS_KEYS.headerLogo) || null,
+    stickers: getStickers()
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type:"application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `ANADOLUTEL_TAHSILAT_ARSIV_${Date.now()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("btnImport").addEventListener("click", ()=> document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change", async (e)=>{
+  const f = e.target.files?.[0];
+  if(!f) return;
+  try{
+    const obj = JSON.parse(await f.text());
+    if(obj?.archive) setArchive(obj.archive);
+    if(obj?.nextDocNo) setNextDocNo(Number(obj.nextDocNo));
+    if(obj?.headerLogo){ localStorage.setItem(LS_KEYS.headerLogo, obj.headerLogo); loadHeaderLogo(); }
+    if(obj?.stickers){ setStickers(obj.stickers); renderStickers(); }
+    setStat();
+    alert("İÇE AKTARILDI.");
+  } catch {
+    alert("İÇE AKTARMA BAŞARISIZ: DOSYA FORMATINI KONTROL ET.");
+  } finally { e.target.value = ""; }
+});
+
+/** PNG KAYDET */
+async function ensureHtml2Canvas(){
+  if(window.html2canvas) return true;
+  return new Promise((resolve)=>{
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";
+    s.onload = ()=> resolve(true);
+    s.onerror = ()=> resolve(false);
+    document.head.appendChild(s);
+  });
+}
+async function savePng(){
+  const ok = await ensureHtml2Canvas();
+  if(!ok){
+    alert("PNG KAYDETME İÇİN İNTERNET GEREKLİ (CDN YÜKLENEMEDİ).");
+    return;
+  }
+  if(document.fonts && document.fonts.ready){
+    try{ await document.fonts.ready; } catch {}
+  }
+  const paper = document.getElementById("paper");
+  const rect = paper.getBoundingClientRect();
+  const width = Math.ceil(rect.width);
+  const height = Math.ceil(rect.height);
+
+  const scrollX = window.scrollX || window.pageXOffset || 0;
+  const scrollY = window.scrollY || window.pageYOffset || 0;
+
+  const oldTransform = paper.style.transform;
+  paper.style.transform = "none";
+
+  const canvas = await window.html2canvas(paper, {
+    scale: 2.2,
+    backgroundColor: "#ffffff",
+    useCORS: true,
+    allowTaint: true,
+    logging: false,
+    scrollX: -scrollX,
+    scrollY: -scrollY,
+    width,
+    height,
+    windowWidth: document.documentElement.clientWidth,
+    windowHeight: document.documentElement.clientHeight
+  });
+
+  paper.style.transform = oldTransform;
+
+  const url = canvas.toDataURL("image/png");
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `TAHSILAT_MAKBUZU_${Date.now()}.png`;
+  a.click();
+}
+document.getElementById("btnPng").addEventListener("click", savePng);
+document.getElementById("btnHelpPng").addEventListener("click", ()=>{
+  alert("PNG KAYDET: İnternet bağlantısı olmalı (html2canvas yüklenir). Alternatif: Yazdır > PDF olarak kaydet.");
+});
+
+/** KAYDET / YAZDIR */
+function collectData(){
+  const m = document.getElementById("selMethod").value;
+  const docNoRaw = String(document.getElementById("docNoInput").value || "").trim();
+  const docNo = Number(docNoRaw);
+
+  const cekRows = [];
+  if(m==="CEK"){
+    document.querySelectorAll("#cekBody tr").forEach(tr=>{
+      const bankaAdi = tr.querySelector('input[data-cek="bankaAdi"]').value.trim();
+      const cekNo    = tr.querySelector('input[data-cek="cekNo"]').value.trim();
+      const vade     = tr.querySelector('input[data-cek="vade"]').value.trim();
+      const sube     = tr.querySelector('input[data-cek="sube"]').value.trim();
+      const hesapNo  = tr.querySelector('input[data-cek="hesapNo"]').value.trim();
+      const tutarStr = tr.querySelector('input[data-cek="tutar"]').value.trim();
+      const tutar = parseMoney(tutarStr);
+      if(bankaAdi || cekNo || vade || sube || hesapNo || tutarStr){
+        cekRows.push({ bankaAdi, cekNo, vade, sube, hesapNo, tutar });
+      }
+    });
+  }
+
+  const data = {
+    docNo: (Number.isFinite(docNo) && docNo > 0) ? docNo : getNextDocNo(),
+    dateTime: document.getElementById("docDT").textContent,
+    customer: {
+      name: document.getElementById("inpCustomer").value.trim(),
+      tax: document.getElementById("inpCustomerTax").value.trim(),
+      addr: document.getElementById("inpCustomerAddr").value.trim(),
+      contact: document.getElementById("inpCustomerContact").value.trim(),
+    },
+    desc: document.getElementById("inpDesc").value.trim(),
+    method: m,
+    karma: {
+      havaleAmount: parseMoney(document.getElementById("karmaHavaleAmount").value),
+      kkAmount: parseMoney(document.getElementById("karmaKkAmount").value),
+    },
+    grandTotal: parseMoney(document.getElementById("inpGrandTotal").value),
+    totalWords: document.getElementById("inpTotalWords").value.trim(),
+    autoWords: !!document.getElementById("chkAutoWords")?.checked,
+
+    methodDetails: {
+      havale: {
+        bank: document.getElementById("havaleBank").value.trim(),
+        ref: document.getElementById("havaleRef").value.trim(),
+        sender: document.getElementById("havaleSender").value.trim(),
+        date: document.getElementById("havaleDate").value.trim(),
+      },
+      cek: { rows: cekRows, total: parseMoney(document.getElementById("cekTotal").textContent) },
+      kk: {
+        bankPos: document.getElementById("kkBankPos").value.trim(),
+        type: document.getElementById("kkType").value,
+        auth: document.getElementById("kkAuth").value.trim(),
+        holder: document.getElementById("kkHolder").value.trim(),
+      },
+      nakit: {
+        from: document.getElementById("nakitFrom").value.trim(),
+        to: document.getElementById("nakitTo").value.trim(),
+      }
+    }
+  };
+
+  if(m==="CEK"){
+    data.grandTotal = data.methodDetails.cek.total;
+    data.totalWords = numberToTurkishWords(data.grandTotal);
+  }
+  if(m==="KARMA"){
+    data.grandTotal = data.karma.havaleAmount + data.karma.kkAmount;
+    data.totalWords = numberToTurkishWords(data.grandTotal);
+  }
+
+  return data;
+}
+
+function applyData(data){
+  document.getElementById("docNoInput").value = String(data.docNo || getNextDocNo());
+  document.getElementById("docDT").textContent = data.dateTime || nowTR();
+
+  document.getElementById("inpCustomer").value = data.customer?.name || "";
+  document.getElementById("inpCustomerTax").value = data.customer?.tax || "";
+  document.getElementById("inpCustomerAddr").value = data.customer?.addr || "";
+  document.getElementById("inpCustomerContact").value = data.customer?.contact || "";
+  document.getElementById("inpDesc").value = data.desc || "";
+
+  document.getElementById("selMethod").value = data.method || "HAVALE";
+  applyMethodUI();
+
+  document.getElementById("karmaHavaleAmount").value = data.karma?.havaleAmount ? moneyTR(data.karma.havaleAmount) : "";
+  document.getElementById("karmaKkAmount").value = data.karma?.kkAmount ? moneyTR(data.karma.kkAmount) : "";
+
+  const totalVal = moneyTR(Number(data.grandTotal || 0));
+  document.getElementById("inpGrandTotal").value = totalVal;
+  document.getElementById("inpGrandTotalInput").value = totalVal;
+
+  document.getElementById("chkAutoWords").checked = (data.autoWords !== false);
+  document.getElementById("inpTotalWordsInput").value = data.totalWords || "";
+  document.getElementById("inpTotalWords").value = data.totalWords || "";
+  syncTotalsUI();
+
+  document.getElementById("havaleBank").value = data.methodDetails?.havale?.bank || "";
+  document.getElementById("havaleRef").value = data.methodDetails?.havale?.ref || "";
+  document.getElementById("havaleSender").value = data.methodDetails?.havale?.sender || "";
+  document.getElementById("havaleDate").value = data.methodDetails?.havale?.date || "";
+
+  document.getElementById("kkBankPos").value = data.methodDetails?.kk?.bankPos || "";
+  document.getElementById("kkType").value = data.methodDetails?.kk?.type || "VISA";
+  document.getElementById("kkAuth").value = data.methodDetails?.kk?.auth || "";
+  document.getElementById("kkHolder").value = data.methodDetails?.kk?.holder || "";
+
+  document.getElementById("nakitFrom").value = data.methodDetails?.nakit?.from || "";
+  document.getElementById("nakitTo").value = data.methodDetails?.nakit?.to || "";
+
+  buildCekRows();
+  if(data.method === "CEK"){
+    const rows = data.methodDetails?.cek?.rows || [];
+    const trs = document.querySelectorAll("#cekBody tr");
+    for(let i=0;i<Math.min(rows.length, trs.length);i++){
+      trs[i].querySelector('input[data-cek="bankaAdi"]').value = rows[i].bankaAdi || "";
+      trs[i].querySelector('input[data-cek="cekNo"]').value = rows[i].cekNo || "";
+      trs[i].querySelector('input[data-cek="vade"]').value = rows[i].vade || "";
+      trs[i].querySelector('input[data-cek="sube"]').value = rows[i].sube || "";
+      trs[i].querySelector('input[data-cek="hesapNo"]').value = rows[i].hesapNo || "";
+      trs[i].querySelector('input[data-cek="tutar"]').value = rows[i].tutar ? moneyTR(rows[i].tutar) : "";
+    }
+    recalcCekTotal();
+  }
+  if(data.method === "KARMA") recalcKarmaTotal();
+}
+
+/** ✅ TEK ARTIRMA GARANTİSİ: KAYDET+YAZDIR -> PRINT BİTİNCE ADVANCE */
+function saveToArchive(triggerPrint){
+  if(IS_SAVING) return;
+  IS_SAVING = true;
+  setButtonsBusy(true, triggerPrint ? "print" : "save");
+
+  const usedDocNo = getCurrentDocNo();
+
+  const data = collectData();
+  data.docNo = usedDocNo;
+  data.dateTime = document.getElementById("docDT").textContent || nowTR();
+
+  const archive = getArchive();
+  archive.unshift({
+    id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + "_" + Math.random().toString(16).slice(2)),
+    savedAt: nowTR(),
+    data
+  });
+  setArchive(archive);
+
+  document.getElementById("metaNote").textContent = `SON KAYIT: ${archive[0].savedAt}`;
+  setStat();
+
+  if(triggerPrint){
+    let done = false;
+
+    const unlockFallback = () => {
+      if(done) return;
+      done = true;
+      IS_SAVING = false;
+      setButtonsBusy(false);
+    };
+
+    const after = () => {
+      if(done) return;
+      done = true;
+      window.removeEventListener("afterprint", after);
+      advanceDocNo(usedDocNo);     // ✅ tek artış burada
+      IS_SAVING = false;
+      setButtonsBusy(false);
+    };
+
+    window.addEventListener("afterprint", after);
+    setTimeout(()=> window.print(), 50);
+
+    // bazı tarayıcılarda afterprint çalışmayabilir -> kilit aç
+    setTimeout(unlockFallback, 12000);
+    return;
+  }
+
+  advanceDocNo(usedDocNo);
+  IS_SAVING = false;
+  setButtonsBusy(false);
+  alert("KAYDEDİLDİ.");
+}
+
+document.getElementById("btnSavePrint").addEventListener("click", ()=> saveToArchive(true));
+document.getElementById("btnSaveOnly").addEventListener("click", ()=> saveToArchive(false));
+
+document.getElementById("btnReset").addEventListener("click", ()=>{
+  if(!confirm("FORM TEMİZLENSİN Mİ? (ARŞİV SİLİNMEZ)")) return;
+
+  ["inpCustomer","inpCustomerTax","inpCustomerAddr","inpCustomerContact","inpDesc",
+   "havaleBank","havaleRef","havaleSender","havaleDate",
+   "kkBankPos","kkAuth","kkHolder",
+   "nakitFrom","nakitTo",
+   "karmaHavaleAmount","karmaKkAmount",
+   "inpGrandTotalInput","inpTotalWordsInput"
+  ].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=""; });
+
+  document.getElementById("chkAutoWords").checked = true;
+  document.getElementById("selMethod").value="HAVALE";
+  applyMethodUI();
+
+  buildCekRows();
+
+  document.getElementById("inpGrandTotal").value = "0";
+  document.getElementById("inpGrandTotalInput").value = "0,00";
+  document.getElementById("inpTotalWords").value = "";
+  syncTotalsUI();
+
+  document.getElementById("docNoInput").value = String(getNextDocNo());
+});
+
+/** Büyük harf */
+function enforceUppercase(e){
+  const el = e.target;
+  if(!el || !("value" in el)) return;
+  const tag = (el.tagName || "").toUpperCase();
+  if(tag === "INPUT" && el.type === "checkbox") return;
+
+  const pos = el.selectionStart;
+  el.value = String(el.value).toUpperCase();
+  try{ el.setSelectionRange(pos, pos); }catch{}
+}
+
+/** INIT */
+(function init(){
+  fillCompanyBox();
+  buildCekRows();
+  loadHeaderLogo();
+  renderStickers();
+
+  if(!localStorage.getItem(LS_KEYS.nextDocNo)) setNextDocNo(1004);
+
+  document.getElementById("docNoInput").value = String(getNextDocNo());
+  document.getElementById("docDT").textContent = nowTR();
+  setStat();
+
+  document.getElementById("inpGrandTotal").value = "0";
+  document.getElementById("inpGrandTotalInput").value = "0,00";
+  document.getElementById("inpTotalWords").value = "";
+  document.getElementById("inpTotalWordsInput").value = "";
+  syncTotalsUI();
+
+  document.getElementById("selMethod").addEventListener("change", applyMethodUI);
+  applyMethodUI();
+
+  const totalInp = document.getElementById("inpGrandTotalInput");
+  totalInp.addEventListener("input", ()=>{
+    document.getElementById("inpGrandTotal").value = totalInp.value;
+    syncTotalsUI();
+  });
+  totalInp.addEventListener("blur", ()=>{
+    const n = parseMoney(totalInp.value);
+    totalInp.value = n ? moneyTR(n) : "";
+    document.getElementById("inpGrandTotal").value = totalInp.value;
+    syncTotalsUI();
+  });
+
+  const wordsInp = document.getElementById("inpTotalWordsInput");
+  wordsInp.addEventListener("input", ()=>{
+    if(!document.getElementById("chkAutoWords").checked){
+      document.getElementById("inpTotalWords").value = wordsInp.value;
+      syncTotalsUI();
+    }
+  });
+
+  document.getElementById("chkAutoWords").addEventListener("change", syncTotalsUI);
+
+  const kh = document.getElementById("karmaHavaleAmount");
+  const kk = document.getElementById("karmaKkAmount");
+  [kh, kk].forEach(inp=>{
+    inp.addEventListener("input", recalcKarmaTotal);
+    inp.addEventListener("blur", ()=>{
+      const n = parseMoney(inp.value);
+      inp.value = n ? moneyTR(n) : "";
+      recalcKarmaTotal();
+    });
+  });
+
+  document.addEventListener("input", enforceUppercase, true);
+})();
+</script>
+</body>
+</html>
